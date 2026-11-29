@@ -682,9 +682,9 @@
 
   // ── Init ──
   tasks = loadTasks();
-  setSyncState('ok', `${tasks.filter(t => t.status !== 'done' && t.status !== 'invoiced').length} active`);
   document.getElementById('sortBtn').classList.add('active');
   renderAll();
+  setSyncState('ok', `${tasks.filter(t => t.status !== 'done' && t.status !== 'invoiced').length} active`);
 
   // ── Render ──
   function renderAll() {
