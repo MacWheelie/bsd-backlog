@@ -560,6 +560,8 @@
     </div>
     <div class="header-actions">
       <button class="icon-btn" id="sortBtn" title="Sort by priority" onclick="toggleSort()">↕</button>
+      <button class="icon-btn" title="Export tasks" onclick="exportTasks()">⬆</button>
+      <button class="icon-btn" title="Import tasks" onclick="importTasks()">⬇</button>
     </div>
   </div>
   <div class="filter-bar" id="filterBar"></div>
@@ -909,6 +911,77 @@
   }
   function getSyncState() { return _syncState; }
   function getSyncLabel() { return _syncLabel; }
+
+  // ── Export / Import ──
+  function exportTasks() {
+    const data = localStorage.getItem(LS_KEY) || '[]';
+    navigator.clipboard.writeText(data).then(() => {
+      setSyncState('ok', 'Copied to clipboard ✓');
+      setTimeout(() => setSyncState('ok', ''), 2500);
+    }).catch(() => {
+      // Fallback: show in a prompt-style modal
+      showExportModal(data);
+    });
+  }
+
+  function showExportModal(data) {
+    const existing = document.getElementById('exportModal');
+    if (existing) existing.remove();
+    const modal = document.createElement('div');
+    modal.id = 'exportModal';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px';
+    modal.innerHTML = `
+      <div style="background:var(--surface);border-radius:12px;padding:20px;max-width:480px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,.3)">
+        <div style="font-weight:600;margin-bottom:8px;color:var(--fg)">Export Tasks</div>
+        <div style="font-size:13px;color:var(--fg-muted);margin-bottom:10px">Select all and copy, then paste on your other device.</div>
+        <textarea id="exportText" readonly style="width:100%;height:120px;font-size:11px;font-family:monospace;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:8px;box-sizing:border-box;resize:none">${data}</textarea>
+        <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+          <button onclick="document.getElementById('exportText').select()" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--fg);cursor:pointer;font-size:13px">Select All</button>
+          <button onclick="document.getElementById('exportModal').remove()" style="padding:8px 14px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer;font-size:13px">Done</button>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    setTimeout(() => document.getElementById('exportText')?.select(), 50);
+  }
+
+  function importTasks() {
+    const existing = document.getElementById('importModal');
+    if (existing) existing.remove();
+    const modal = document.createElement('div');
+    modal.id = 'importModal';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px';
+    modal.innerHTML = `
+      <div style="background:var(--surface);border-radius:12px;padding:20px;max-width:480px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,.3)">
+        <div style="font-weight:600;margin-bottom:8px;color:var(--fg)">Import Tasks</div>
+        <div style="font-size:13px;color:var(--fg-muted);margin-bottom:10px">Paste the exported JSON from your other device. <strong>This replaces all current tasks.</strong></div>
+        <textarea id="importText" placeholder="Paste JSON here…" style="width:100%;height:120px;font-size:11px;font-family:monospace;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:8px;box-sizing:border-box;resize:none"></textarea>
+        <div id="importError" style="color:#e55;font-size:12px;margin-top:6px;display:none"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+          <button onclick="document.getElementById('importModal').remove()" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--fg);cursor:pointer;font-size:13px">Cancel</button>
+          <button onclick="doImport()" style="padding:8px 14px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer;font-size:13px">Import</button>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    document.getElementById('importText').focus();
+  }
+
+  function doImport() {
+    const raw = document.getElementById('importText')?.value.trim();
+    const errEl = document.getElementById('importError');
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) throw new Error('Expected a JSON array');
+      localStorage.setItem(LS_KEY, JSON.stringify(parsed));
+      document.getElementById('importModal').remove();
+      tasks = loadTasks();
+      renderAll();
+      setSyncState('ok', `Imported ${parsed.length} tasks ✓`);
+      setTimeout(() => setSyncState('ok', ''), 2500);
+    } catch(e) {
+      errEl.textContent = 'Invalid JSON: ' + e.message;
+      errEl.style.display = 'block';
+    }
+  }
 
 })();
 </script>
