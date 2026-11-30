@@ -1,0 +1,488 @@
+[
+  {
+    "id": "bvac-1",
+    "title": "BVAC — Classic hero text treatment (IM Fell English italic)",
+    "client": "BVAC",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": "Try text-based \"BVAC CLASSIC · AT THIRLESTANE\" replacing logo; send updated link to working group"
+  },
+  {
+    "id": "bvac-2",
+    "title": "BVAC — Remove VIP from Classic header nav",
+    "client": "BVAC",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "VIP section dropped per Rory feedback"
+  },
+  {
+    "id": "bvac-3",
+    "title": "BVAC — Sponsor section restructure",
+    "client": "BVAC",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Tiered pyramid moves to dedicated Sponsors & Partners page; home page keeps simple logo bar only"
+  },
+  {
+    "id": "bvac-4",
+    "title": "BVAC — Buy Tickets button: clarify it links to Classic tickets",
+    "client": "BVAC",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Update to 'Buy Classic Tickets' or add clarifying text"
+  },
+  {
+    "id": "bvac-5",
+    "title": "BVAC — 'A Day to Remember' tiles: link to What's On sub-pages",
+    "client": "BVAC",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Link each tile through to corresponding What's On sub-page"
+  },
+  {
+    "id": "bvac-6",
+    "title": "BVAC — Confirm Autojumble with Rory",
+    "client": "BVAC",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Not in Rory's What's On nav list — confirm whether to include"
+  },
+  {
+    "id": "bvac-7",
+    "title": "BVAC — Add Highlights/Event Archive to Classic header & footer",
+    "client": "BVAC",
+    "priority": "low",
+    "status": "todo",
+    "due": "",
+    "notes": "Page at /bvac-classic/highlights/ — source videos from Thirlestane Castle YouTube"
+  },
+  {
+    "id": "bvac-8",
+    "title": "BVAC — Get committee profile photos",
+    "client": "BVAC",
+    "priority": "low",
+    "status": "todo",
+    "due": "",
+    "notes": "Fun style with their cars/hobbies; add Olga (photographer) to About Us page"
+  },
+  {
+    "id": "bvac-9",
+    "title": "BVAC — Get photos from Jono (trailer, gazebo etc)",
+    "client": "BVAC",
+    "priority": "low",
+    "status": "todo",
+    "due": "",
+    "notes": ""
+  },
+  {
+    "id": "bvac-10",
+    "title": "BVAC — Fortnightly committee email (memberships, entries, forms)",
+    "client": "BVAC",
+    "priority": "high",
+    "status": "todo",
+    "due": "Dec 2nd week",
+    "notes": "First committee meeting 8 Dec 2026; fortnightly update format agreed with Rob"
+  },
+  {
+    "id": "bvac-11",
+    "title": "BVAC — FluentCRM automations (membership, tickets, club stands)",
+    "client": "BVAC",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": "All automations to be built in"
+  },
+  {
+    "id": "bvac-12",
+    "title": "BVAC — Mailchimp list migration into FluentCRM",
+    "client": "BVAC",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Deferred until after launch; check Mailchimp access first"
+  },
+  {
+    "id": "bvac-13",
+    "title": "BVAC — Newsletter: who creates it, members-only, FluentCRM campaigns",
+    "client": "BVAC",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Publish to website Newsletters page; raised in Nov newsletter"
+  },
+  {
+    "id": "bvac-14",
+    "title": "BVAC — Set up Samsung tablet for membership desk",
+    "client": "BVAC",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": "Galaxy Tab A11+ 5G + WisePad 3; WooCommerce app for Tap to Pay; tablet sign-up page to build (free, goodwill)"
+  },
+  {
+    "id": "bvac-15",
+    "title": "BVAC — Fix Action Scheduler queue at switch-over",
+    "client": "BVAC",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": "Block mu-plugin stopped all jobs since 9 Jun 2026; ~6,466 pending; rehearse on dev first"
+  },
+  {
+    "id": "bvac-16",
+    "title": "BVAC — VAT number GB 479 5179 33 on site/shop",
+    "client": "BVAC",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": "Replaces 636 7886 83 everywhere"
+  },
+  {
+    "id": "bvac-17",
+    "title": "BVAC — Club Registration plugin / Club Portal",
+    "client": "BVAC",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Out-of-scope extra; club organisers manage their own vehicles; Kenny approves; payment for club stand cars built in"
+  },
+  {
+    "id": "bvac-18",
+    "title": "BVAC — Regalia: out-of-scope billing (2.5 hrs, ~£175)",
+    "client": "BVAC",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Hidden WooCommerce products + restricted BVAC Desk app login; bill on next invoice"
+  },
+  {
+    "id": "bvac-19",
+    "title": "BVAC — Philip's 'Proposed Events 2027' section on Events page",
+    "client": "BVAC",
+    "priority": "low",
+    "status": "todo",
+    "due": "",
+    "notes": "Billable, no quote required, time tracked"
+  },
+  {
+    "id": "pris-1",
+    "title": "Prismatix — Meeting with Denise 3 Dec 10am: final review & go-live",
+    "client": "Prismatix",
+    "priority": "high",
+    "status": "todo",
+    "due": "Dec 3rd",
+    "notes": "Goal: get site live shortly after. Fix 500 error (Elementor Events API / PHP 8.4 TypeError) first"
+  },
+  {
+    "id": "pris-2",
+    "title": "Prismatix — Fix PHP 8.4 / Elementor Events API 500 error",
+    "client": "Prismatix",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": "Fatal TypeError in Curl.php:582; disable Events Manager module or update Elementor"
+  },
+  {
+    "id": "pris-3",
+    "title": "Prismatix — Add EMCC logo to footer",
+    "client": "Prismatix",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Denise's Nov feedback"
+  },
+  {
+    "id": "pris-4",
+    "title": "Prismatix — Add testimonials/client feedback section",
+    "client": "Prismatix",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": "Critical for conversion per Denise Nov feedback"
+  },
+  {
+    "id": "pris-5",
+    "title": "Prismatix — Stripe live activation (Denise to complete bank details)",
+    "client": "Prismatix",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": "Chris completed to bank details stage; Denise must finish + invite Chris as Developer"
+  },
+  {
+    "id": "pris-6",
+    "title": "Prismatix — Archive filter JS on blog listing page",
+    "client": "Prismatix",
+    "priority": "low",
+    "status": "todo",
+    "due": "",
+    "notes": "Wire up category filter buttons via URL query param (?cat=slug)"
+  },
+  {
+    "id": "pris-7",
+    "title": "Prismatix — Design 9 coaching workflow documents",
+    "client": "Prismatix",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Denise's Nov feedback"
+  },
+  {
+    "id": "ecc-1",
+    "title": "ECC — Post go-live bot order/sign-up security hardening",
+    "client": "BSD122",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": "247 of 250 new live accounts since 25 Sep are bot sign-ups; block with CAPTCHA/registration off"
+  },
+  {
+    "id": "ecc-2",
+    "title": "ECC — Deploy Facebook Pixel search fix to live site",
+    "client": "BSD122",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Fix built, needs deploying; plugin was breaking posts_search sitewide"
+  },
+  {
+    "id": "ecc-3",
+    "title": "ECC — Server-level cron for wp-cron.php (DISABLE_WP_CRON=true)",
+    "client": "BSD122",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Set up on new Hyperslice server after migration"
+  },
+  {
+    "id": "ecc-4",
+    "title": "ECC — Andy requirements review (mobile menu, header nav editable, etc)",
+    "client": "BSD122",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Collapsible sub-menus; rebuild header nav as WP menu via Elementor Nav Menu widget; Group Experiences hero editability; Catering page?"
+  },
+  {
+    "id": "bavs-1",
+    "title": "BAVS — Pre-launch: Yoast SEO across entire site",
+    "client": "BSD122",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": ""
+  },
+  {
+    "id": "bavs-2",
+    "title": "BAVS — Category filter buttons on Impact/News page",
+    "client": "BSD122",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Link buttons to correct category archive URLs"
+  },
+  {
+    "id": "bavs-3",
+    "title": "BAVS — Annette's WP username display name fix (BAVS.Editor → Annette McGraith)",
+    "client": "BSD122",
+    "priority": "low",
+    "status": "todo",
+    "due": "",
+    "notes": "Surfaces as avatar alt text on /news/"
+  },
+  {
+    "id": "bavs-4",
+    "title": "BAVS — Vacancies WPForms job-application form",
+    "client": "BSD122",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Name, Email, Phone, Position, Cover note, CV upload"
+  },
+  {
+    "id": "bavs-5",
+    "title": "BAVS — Reuse Hub donation blog post: update accepted/not accepted items",
+    "client": "BSD122",
+    "priority": "low",
+    "status": "todo",
+    "due": "",
+    "notes": ""
+  },
+  {
+    "id": "bavs-6",
+    "title": "BAVS — Hero image: logo only, no tagline",
+    "client": "BSD122",
+    "priority": "low",
+    "status": "todo",
+    "due": "",
+    "notes": "Annette's feedback — waiting on her to provide AGM organisation photo too"
+  },
+  {
+    "id": "bm-1",
+    "title": "BM Forest & Land — Chase Ben Miller for outstanding invoice £1,664.90",
+    "client": "BSD122",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": "Payment arrangement offered; no recent response"
+  },
+  {
+    "id": "bm-2",
+    "title": "BM Forest & Land — Migrate staging to new server",
+    "client": "BSD122",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Ben requested as part of server migration"
+  },
+  {
+    "id": "bm-3",
+    "title": "BM Forest & Land — Retire BM Excavations email/flyer",
+    "client": "BSD122",
+    "priority": "low",
+    "status": "todo",
+    "due": "",
+    "notes": "bmexcavations@outlook.com and legacy flyer still need retiring"
+  },
+  {
+    "id": "diletts-1",
+    "title": "Di Letts — Fix broken email forwarder (hello@ → rocketmail)",
+    "client": "BSD122",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": "Fix forwarder OR update WPForms form 1803 notification to send direct to diletts@rocketmail.com"
+  },
+  {
+    "id": "diletts-2",
+    "title": "Di Letts — Follow up with Di re: 23 missed enquiries",
+    "client": "BSD122",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Di has the list; check she contacted them"
+  },
+  {
+    "id": "dfb-1",
+    "title": "Fish & Chip Group — Go live at fishandchipgroup.scot",
+    "client": "BSD122",
+    "priority": "high",
+    "status": "todo",
+    "due": "Nov 2026",
+    "notes": "Dev at dev.fishandchipgroup.scot; invoice outstanding: Siaway shares + rebrand + £215/yr + Google Reviews QR"
+  },
+  {
+    "id": "dfb-2",
+    "title": "Seamus — Follow up re: potential new site build (Auchterarder chip shop)",
+    "client": "BSD122",
+    "priority": "low",
+    "status": "todo",
+    "due": "",
+    "notes": "Chat in coming weeks"
+  },
+  {
+    "id": "hyn-1",
+    "title": "Hyndsight/Broadley — Build both sites on dev subdomains",
+    "client": "BSD122",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": "dev.broadley-opticians.co.uk + dev.hyndsightopticians.co.uk; starting with Broadley; deposit invoice 2655 issued"
+  },
+  {
+    "id": "hyn-2",
+    "title": "Hyndsight — Transfer domains from Yell/Tucows to Cloudflare",
+    "client": "BSD122",
+    "priority": "high",
+    "status": "todo",
+    "due": "",
+    "notes": "IPS tag change needed; hyndsightopticians.co.uk already in Cloudflare pending NS change"
+  },
+  {
+    "id": "hyn-3",
+    "title": "Hyndsight — Set up Google Business Profiles for both locations",
+    "client": "BSD122",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Glasgow (Hyndsight) + Bellshill (Broadley)"
+  },
+  {
+    "id": "ollies-1",
+    "title": "Ollies Electrical — Full site build (beyond coming-soon)",
+    "client": "BSD122",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Coming-soon live; full site TBD; branding similar to avspecialiststv.co.uk"
+  },
+  {
+    "id": "ndt-1",
+    "title": "NDT Ltd — Follow up with Tom on Shopify proposal",
+    "client": "BSD",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Proposal emailed 27 Nov; Shopify recommended for Phase 1 timber shop"
+  },
+  {
+    "id": "bsd-1",
+    "title": "BSD — VAT registration effective 1 Jan 2027 (Graham Reed handling)",
+    "client": "BSD",
+    "priority": "high",
+    "status": "todo",
+    "due": "Jan 1st",
+    "notes": "Announce to clients in proposals; possible December newsletter"
+  },
+  {
+    "id": "bsd-2",
+    "title": "BSD — December client newsletter (VAT announcement etc)",
+    "client": "BSD",
+    "priority": "medium",
+    "status": "todo",
+    "due": "Dec 2nd week",
+    "notes": ""
+  },
+  {
+    "id": "dv-1",
+    "title": "Douglas Valley ORAT — Follow up with Stewart on bid outcome",
+    "client": "BSD",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Website proposal sent 25 Nov; £15,400 build + £320 for first 6 months"
+  },
+  {
+    "id": "enee-1",
+    "title": "ENEE — Prepare digital readiness consultancy days",
+    "client": "BSD",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Bid won Nov 2026; 3 training days at £600/day; working with Jemma and Yvonne"
+  },
+  {
+    "id": "bmf-1",
+    "title": "BMF — Raise scope of ongoing support with Robert (retainer proposal)",
+    "client": "BSD122",
+    "priority": "medium",
+    "status": "todo",
+    "due": "",
+    "notes": "Estimated ~7 extra hours; proposed a call; 2027 hosting confirmed on BSD"
+  },
+  {
+    "id": "bsd-vat-nl",
+    "title": "BSD VAT newsletter — 2nd week of December",
+    "client": "BSD",
+    "priority": "medium",
+    "status": "todo",
+    "due": "Dec 2nd week",
+    "notes": "Announce VAT registration to clients from 1 Jan 2027"
+  }
+]
