@@ -427,9 +427,12 @@
     "title": "NDT Ltd — Follow up with Tom on Shopify proposal",
     "client": "BSD",
     "priority": "medium",
-    "status": "todo",
+    "status": "done",
     "due": "",
-    "notes": "Proposal emailed 27 Nov; Shopify recommended for Phase 1 timber shop"
+    "notes": "Proposal emailed 27 Nov; Shopify recommended for Phase 1 timber shop",
+    "timeEst": "",
+    "invoice": false,
+    "updatedAt": 1796140239590
   },
   {
     "id": "bsd-1",
