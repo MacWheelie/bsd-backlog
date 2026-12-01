@@ -687,7 +687,9 @@
     try {
       const data = await ghFetch('GET');
       _ghSha = data.sha;
-      const json = JSON.parse(atob(data.content.replace(/\n/g, '')));
+      const b64str = data.content.replace(/\n/g, '');
+      const bytes = Uint8Array.from(atob(b64str), c => c.charCodeAt(0));
+      const json = JSON.parse(new TextDecoder('utf-8').decode(bytes));
       tasks = Array.isArray(json) ? json : [];
       // clear any stale localStorage data
       try { localStorage.removeItem(LS_KEY); } catch(e) {}
