@@ -489,13 +489,13 @@
     "id": "mx4omc7baarqa",
     "order": 1,
     "createdAt": 1796128644935,
-    "title": "NDT Ltd: chase product template & 123-reg login, DNS to Cloudflare for dev, send 25% deposit invoice, confirm Edinburgh kick-off (last week Jan)",
+    "title": "NDT Ltd: with client until Jan (dev site live, product template sent). Add NDT Ltd as a client in FreeAgent, then send 25% deposit invoice early Jan; chase product template; confirm Edinburgh kick-off (last week Jan)",
     "priority": "medium",
     "status": "not-started",
     "timeEst": "",
     "client": "NDT",
     "due": "Jan 10th",
     "invoice": false,
-    "updatedAt": 1796128644935
+    "updatedAt": 1796140236085
   }
 ]
