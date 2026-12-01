@@ -19,7 +19,7 @@
     --fg2: #4a4a5a;
     --fg3: #8a8a9a;
     --accent: #e63946;
-    --accent2: #bd6a4f;
+    --accent2: #2d6a4f;
     --accent3: #f4a261;
     --border: #e0ddd8;
     --shadow: rgba(0,0,0,0.08);
@@ -689,20 +689,13 @@
       _ghSha = data.sha;
       const json = JSON.parse(atob(data.content.replace(/\n/g, '')));
       tasks = Array.isArray(json) ? json : [];
-      // cache locally
-      try { localStorage.setItem(LS_KEY, JSON.stringify(tasks)); } catch(e) {}
+      // clear any stale localStorage data
+      try { localStorage.removeItem(LS_KEY); } catch(e) {}
       const active = tasks.filter(t => t.status !== 'done' && t.status !== 'invoiced').length;
       setSyncState('ok', `${active} active`);
     } catch(e) {
-      // fall back to localStorage if GitHub fails
-      try {
-        const raw = localStorage.getItem(LS_KEY);
-        if (raw) {
-          tasks = JSON.parse(raw);
-          if (!Array.isArray(tasks)) tasks = [];
-        }
-      } catch(e2) { tasks = []; }
-      setSyncState('error', 'Offline — local data');
+      tasks = [];
+      setSyncState('error', 'GitHub unavailable — reload to retry');
     }
     renderAll();
   }
@@ -712,8 +705,7 @@
     _saving = true;
     setSyncState('syncing', 'Saving…');
 
-    // Always cache locally immediately
-    try { localStorage.setItem(LS_KEY, JSON.stringify(tasks)); } catch(e) {}
+    // No localStorage caching — GitHub is the single source of truth
 
     try {
       const content = btoa(unescape(encodeURIComponent(JSON.stringify(tasks, null, 2))));
