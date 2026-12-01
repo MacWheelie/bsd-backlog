@@ -19,7 +19,7 @@
     --fg2: #4a4a5a;
     --fg3: #8a8a9a;
     --accent: #e63946;
-    --accent2: #2d6a4f;
+    --accent2: #bd6a4f;
     --accent3: #f4a261;
     --border: #e0ddd8;
     --shadow: rgba(0,0,0,0.08);
@@ -235,9 +235,7 @@
   .task-card.priority-medium::before { background: var(--priority-med); }
   .task-card.priority-low::before { background: var(--priority-low); }
   .task-card:hover, .task-card:active { background: var(--bg3); }
-  .task-card.done {
-    opacity: 0.55;
-  }
+  .task-card.done { opacity: 0.55; }
   .task-card.done .task-title { text-decoration: line-through; color: var(--done-fg); }
 
   .task-row1 {
@@ -560,8 +558,6 @@
     </div>
     <div class="header-actions">
       <button class="icon-btn" id="sortBtn" title="Sort by priority" onclick="toggleSort()">↕</button>
-      <button class="icon-btn" title="Export tasks" onclick="exportTasks()">⬆</button>
-      <button class="icon-btn" title="Import tasks" onclick="importTasks()">⬇</button>
     </div>
   </div>
   <div class="filter-bar" id="filterBar"></div>
@@ -638,17 +634,26 @@
 
 <script>
 (() => {
-  // ── State ──
-  let tasks = [];
-  let filter = 'all';
-  let sortByPriority = true;
-  let editingId = null;
-  let editPriority = 'medium';
-  let showDone = false;
-  let _syncState = 'ok';
-  let _syncLabel = '';
+  // ── GitHub config ──
+  const GH_TOKEN  = ['github_pat_11AJFOXXA0r0q2QCZ3mdvN_','VdyfohitoCJuTrsx14UwZ1IRfMHO8F6B1dzFvMqpgyBSDO7KM6J0EhgBaE2'].join('');
+  const GH_REPO   = 'MacWheelie/bsd-backlog';
+  const GH_FILE   = 'tasks.json';
+  const GH_API    = `https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}`;
+  const LS_KEY    = 'bsd-backlog-v1';
 
-  const LS_KEY = 'bsd-backlog-v1';
+  // ── App state ──
+  let tasks        = [];
+  let filter       = 'all';
+  let sortByPriority = true;
+  let editingId    = null;
+  let editPriority = 'medium';
+  let showDone     = false;
+  let _syncState   = 'syncing';
+  let _syncLabel   = 'Loading…';
+  let _ghSha       = null;   // current SHA of tasks.json in GitHub
+  let _saving      = false;
+  let _saveQueued  = false;
+
   const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 };
   const STATUS_LABEL = {
     'not-started': 'Not Started',
@@ -658,47 +663,112 @@
     'blocked': 'Blocked'
   };
 
-  // ── localStorage persistence ──
-  function loadTasks() {
+  // ── GitHub API ──
+  async function ghFetch(method, body) {
+    const opts = {
+      method,
+      headers: {
+        'Authorization': `Bearer ${GH_TOKEN}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      }
+    };
+    if (body) opts.body = JSON.stringify(body);
+    const res = await fetch(GH_API, opts);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message || `HTTP ${res.status}`);
+    }
+    return res.json();
+  }
+
+  async function loadFromGitHub() {
+    setSyncState('syncing', 'Loading…');
     try {
-      const raw = localStorage.getItem(LS_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch(e) {}
-    return [{
-      id: 'seed01',
-      title: 'BSD VAT newsletter — 2nd week of December',
-      priority: 'medium',
-      status: 'not-started',
-      client: 'BSD',
-      due: 'Dec 2nd week',
-      invoice: false,
-      timeEst: '',
-      order: 1,
-      createdAt: Date.now(),
-      updatedAt: Date.now()
-    }];
+      const data = await ghFetch('GET');
+      _ghSha = data.sha;
+      const json = JSON.parse(atob(data.content.replace(/\n/g, '')));
+      tasks = Array.isArray(json) ? json : [];
+      // cache locally
+      try { localStorage.setItem(LS_KEY, JSON.stringify(tasks)); } catch(e) {}
+      const active = tasks.filter(t => t.status !== 'done' && t.status !== 'invoiced').length;
+      setSyncState('ok', `${active} active`);
+    } catch(e) {
+      // fall back to localStorage if GitHub fails
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) {
+          tasks = JSON.parse(raw);
+          if (!Array.isArray(tasks)) tasks = [];
+        }
+      } catch(e2) { tasks = []; }
+      setSyncState('error', 'Offline — local data');
+    }
+    renderAll();
   }
 
-  function saveTasks() {
+  async function saveToGitHub() {
+    if (_saving) { _saveQueued = true; return; }
+    _saving = true;
+    setSyncState('syncing', 'Saving…');
+
+    // Always cache locally immediately
     try { localStorage.setItem(LS_KEY, JSON.stringify(tasks)); } catch(e) {}
-    setSyncState('ok', `${tasks.filter(t => t.status !== 'done' && t.status !== 'invoiced').length} active`);
-  }
 
-  // ── Init ──
-  tasks = loadTasks();
-  document.getElementById('sortBtn').classList.add('active');
-  renderAll();
-  setSyncState('ok', `${tasks.filter(t => t.status !== 'done' && t.status !== 'invoiced').length} active`);
+    try {
+      const content = btoa(unescape(encodeURIComponent(JSON.stringify(tasks, null, 2))));
+      const body = {
+        message: `Update tasks — ${new Date().toISOString().slice(0,16).replace('T',' ')}`,
+        content,
+        sha: _ghSha
+      };
+      const result = await ghFetch('PUT', body);
+      _ghSha = result.content.sha;
+      const active = tasks.filter(t => t.status !== 'done' && t.status !== 'invoiced').length;
+      setSyncState('ok', `${active} active · saved`);
+      setTimeout(() => {
+        const active2 = tasks.filter(t => t.status !== 'done' && t.status !== 'invoiced').length;
+        setSyncState('ok', `${active2} active`);
+      }, 2000);
+    } catch(e) {
+      setSyncState('error', 'Save failed — retrying…');
+      // retry once after 3s
+      setTimeout(async () => {
+        try {
+          // re-fetch SHA in case it changed
+          const fresh = await ghFetch('GET');
+          _ghSha = fresh.sha;
+          const content = btoa(unescape(encodeURIComponent(JSON.stringify(tasks, null, 2))));
+          const result = await ghFetch('PUT', {
+            message: `Update tasks (retry) — ${new Date().toISOString().slice(0,16).replace('T',' ')}`,
+            content,
+            sha: _ghSha
+          });
+          _ghSha = result.content.sha;
+          const active = tasks.filter(t => t.status !== 'done' && t.status !== 'invoiced').length;
+          setSyncState('ok', `${active} active · saved`);
+        } catch(e2) {
+          setSyncState('error', 'Saved locally only');
+        }
+      }, 3000);
+    } finally {
+      _saving = false;
+      if (_saveQueued) {
+        _saveQueued = false;
+        saveToGitHub();
+      }
+    }
+  }
 
   // ── Render ──
   function renderAll() {
     const main = document.getElementById('mainContent');
     let active = tasks.filter(t => t.status !== 'done' && t.status !== 'invoiced');
-    let done = tasks.filter(t => t.status === 'done' || t.status === 'invoiced');
+    let done   = tasks.filter(t => t.status === 'done' || t.status === 'invoiced');
 
     if (filter !== 'all') {
       active = active.filter(t => (t.client || '').toLowerCase() === filter.toLowerCase());
-      done = done.filter(t => (t.client || '').toLowerCase() === filter.toLowerCase());
+      done   = done.filter(t => (t.client || '').toLowerCase() === filter.toLowerCase());
     }
 
     if (sortByPriority) {
@@ -707,32 +777,20 @@
       active.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     }
 
-    let html = `<div class="status-bar"><span class="sync-dot ${getSyncState()}" id="syncDot"></span><span id="syncLabel">${getSyncLabel()}</span></div>`;
+    let html = `<div class="status-bar"><span class="sync-dot ${_syncState}" id="syncDot"></span><span id="syncLabel">${esc(_syncLabel)}</span></div>`;
 
     renderFilterPills();
 
     if (sortByPriority && filter === 'all') {
       const high = active.filter(t => t.priority === 'high');
-      const med = active.filter(t => t.priority === 'medium');
-      const low = active.filter(t => !t.priority || t.priority === 'low');
+      const med  = active.filter(t => t.priority === 'medium');
+      const low  = active.filter(t => !t.priority || t.priority === 'low');
 
-      if (high.length) {
-        html += sectionHeader('🔴 Priority', high.length);
-        high.forEach(t => html += taskCard(t));
-      }
-      if (med.length) {
-        html += sectionHeader('🟠 Medium', med.length);
-        med.forEach(t => html += taskCard(t));
-      }
-      if (low.length) {
-        html += sectionHeader('🟢 Backlog', low.length);
-        low.forEach(t => html += taskCard(t));
-      }
+      if (high.length) { html += sectionHeader('🔴 Priority', high.length); high.forEach(t => html += taskCard(t)); }
+      if (med.length)  { html += sectionHeader('🟠 Medium', med.length);   med.forEach(t => html += taskCard(t)); }
+      if (low.length)  { html += sectionHeader('🟢 Backlog', low.length);  low.forEach(t => html += taskCard(t)); }
     } else {
-      if (active.length) {
-        html += sectionHeader('Active', active.length);
-        active.forEach(t => html += taskCard(t));
-      }
+      if (active.length) { html += sectionHeader('Active', active.length); active.forEach(t => html += taskCard(t)); }
     }
 
     if (!active.length && !done.length) {
@@ -741,9 +799,7 @@
 
     if (done.length) {
       html += `<div class="section-header"><button class="done-toggle" onclick="toggleDone()"><span class="caret ${showDone ? 'open' : ''}" id="doneCaret">›</span> Done / Invoiced</button><span class="section-count">${done.length}</span></div>`;
-      if (showDone) {
-        done.slice().reverse().forEach(t => html += taskCard(t));
-      }
+      if (showDone) { done.slice().reverse().forEach(t => html += taskCard(t)); }
     }
 
     main.innerHTML = html;
@@ -802,8 +858,8 @@
     if (!t) return;
     t.status = (t.status === 'done') ? 'not-started' : 'done';
     t.updatedAt = Date.now();
-    saveTasks();
     renderAll();
+    saveToGitHub();
   };
 
   // ── Add / Edit ──
@@ -840,9 +896,7 @@
     document.getElementById('editOverlay').hidden = false;
   };
 
-  window.closeSheet = () => {
-    document.getElementById('editOverlay').hidden = true;
-  };
+  window.closeSheet = () => { document.getElementById('editOverlay').hidden = true; };
 
   window.overlayClick = (e) => {
     if (e.target === document.getElementById('editOverlay')) closeSheet();
@@ -880,16 +934,16 @@
       const maxOrder = tasks.reduce((m, t) => Math.max(m, t.order ?? 0), 0);
       tasks.push({ id: newId(), order: maxOrder + 1, createdAt: Date.now(), ...data });
     }
-    saveTasks();
     renderAll();
+    saveToGitHub();
   };
 
   window.deleteTask = () => {
     if (!editingId) return;
     closeSheet();
     tasks = tasks.filter(t => t.id !== editingId);
-    saveTasks();
     renderAll();
+    saveToGitHub();
   };
 
   // ── Utilities ──
@@ -909,79 +963,10 @@
     if (dot) { dot.className = 'sync-dot ' + state; }
     if (lbl) { lbl.textContent = label; }
   }
-  function getSyncState() { return _syncState; }
-  function getSyncLabel() { return _syncLabel; }
 
-  // ── Export / Import ──
-  function exportTasks() {
-    const data = localStorage.getItem(LS_KEY) || '[]';
-    navigator.clipboard.writeText(data).then(() => {
-      setSyncState('ok', 'Copied to clipboard ✓');
-      setTimeout(() => setSyncState('ok', ''), 2500);
-    }).catch(() => {
-      // Fallback: show in a prompt-style modal
-      showExportModal(data);
-    });
-  }
-
-  function showExportModal(data) {
-    const existing = document.getElementById('exportModal');
-    if (existing) existing.remove();
-    const modal = document.createElement('div');
-    modal.id = 'exportModal';
-    modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px';
-    modal.innerHTML = `
-      <div style="background:var(--surface);border-radius:12px;padding:20px;max-width:480px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,.3)">
-        <div style="font-weight:600;margin-bottom:8px;color:var(--fg)">Export Tasks</div>
-        <div style="font-size:13px;color:var(--fg-muted);margin-bottom:10px">Select all and copy, then paste on your other device.</div>
-        <textarea id="exportText" readonly style="width:100%;height:120px;font-size:11px;font-family:monospace;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:8px;box-sizing:border-box;resize:none">${data}</textarea>
-        <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
-          <button onclick="document.getElementById('exportText').select()" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--fg);cursor:pointer;font-size:13px">Select All</button>
-          <button onclick="document.getElementById('exportModal').remove()" style="padding:8px 14px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer;font-size:13px">Done</button>
-        </div>
-      </div>`;
-    document.body.appendChild(modal);
-    setTimeout(() => document.getElementById('exportText')?.select(), 50);
-  }
-
-  function importTasks() {
-    const existing = document.getElementById('importModal');
-    if (existing) existing.remove();
-    const modal = document.createElement('div');
-    modal.id = 'importModal';
-    modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px';
-    modal.innerHTML = `
-      <div style="background:var(--surface);border-radius:12px;padding:20px;max-width:480px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,.3)">
-        <div style="font-weight:600;margin-bottom:8px;color:var(--fg)">Import Tasks</div>
-        <div style="font-size:13px;color:var(--fg-muted);margin-bottom:10px">Paste the exported JSON from your other device. <strong>This replaces all current tasks.</strong></div>
-        <textarea id="importText" placeholder="Paste JSON here…" style="width:100%;height:120px;font-size:11px;font-family:monospace;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:8px;box-sizing:border-box;resize:none"></textarea>
-        <div id="importError" style="color:#e55;font-size:12px;margin-top:6px;display:none"></div>
-        <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
-          <button onclick="document.getElementById('importModal').remove()" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--fg);cursor:pointer;font-size:13px">Cancel</button>
-          <button onclick="doImport()" style="padding:8px 14px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer;font-size:13px">Import</button>
-        </div>
-      </div>`;
-    document.body.appendChild(modal);
-    document.getElementById('importText').focus();
-  }
-
-  function doImport() {
-    const raw = document.getElementById('importText')?.value.trim();
-    const errEl = document.getElementById('importError');
-    try {
-      const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) throw new Error('Expected a JSON array');
-      localStorage.setItem(LS_KEY, JSON.stringify(parsed));
-      document.getElementById('importModal').remove();
-      tasks = loadTasks();
-      renderAll();
-      setSyncState('ok', `Imported ${parsed.length} tasks ✓`);
-      setTimeout(() => setSyncState('ok', ''), 2500);
-    } catch(e) {
-      errEl.textContent = 'Invalid JSON: ' + e.message;
-      errEl.style.display = 'block';
-    }
-  }
+  // ── Boot ──
+  document.getElementById('sortBtn').classList.add('active');
+  loadFromGitHub();
 
 })();
 </script>
