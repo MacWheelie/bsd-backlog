@@ -500,5 +500,18 @@
     "due": "Jan 10th",
     "invoice": false,
     "updatedAt": 1796140236085
+  },
+  {
+    "id": "mx5ywliudzkhm",
+    "order": 2,
+    "createdAt": 1796206385910,
+    "title": "Wordfence Central — fix 13 connection issues (401 reconnect / REST route = WF inactive / Cloudflare Bot Fight Mode; remove sophiemccartney, jaitchison, millgaragecoachworks; seathechange SSL)",
+    "priority": "medium",
+    "status": "not-started",
+    "timeEst": "2h",
+    "client": "BSD",
+    "due": "Dec 7th",
+    "invoice": false,
+    "updatedAt": 1796206385910
   }
 ]
