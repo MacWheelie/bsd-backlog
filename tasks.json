@@ -513,5 +513,18 @@
     "due": "Dec 7th",
     "invoice": false,
     "updatedAt": 1796206385910
+  },
+  {
+    "id": "mxg6ul1pm4ld2",
+    "order": 3,
+    "createdAt": 1796824390669,
+    "title": "Ayton House: with client (questionnaire sent 9 Dec; awaiting Tara's answers, domain choice Q10 first, then email addresses Q11). Next: register domain, set up M365 email, first logo/style directions",
+    "priority": "medium",
+    "status": "in-progress",
+    "timeEst": "",
+    "client": "Ayton House",
+    "due": "",
+    "invoice": false,
+    "updatedAt": 1796824390669
   }
 ]
