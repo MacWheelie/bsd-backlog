@@ -484,9 +484,10 @@
     "title": "BSD VAT newsletter — 2nd week of December",
     "client": "BSD",
     "priority": "medium",
-    "status": "todo",
+    "status": "done",
     "due": "Dec 2nd week",
-    "notes": "Announce VAT registration to clients from 1 Jan 2027"
+    "notes": "Announce VAT registration to clients from 1 Jan 2027",
+    "updatedAt": 1797075947868
   },
   {
     "id": "mx4omc7baarqa",
