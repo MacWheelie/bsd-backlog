@@ -300,9 +300,10 @@
     "title": "BAVS — Annette's WP username display name fix (BAVS.Editor → Annette McGraith)",
     "client": "BSD122",
     "priority": "low",
-    "status": "todo",
+    "status": "done",
     "due": "",
-    "notes": "Surfaces as avatar alt text on /news/"
+    "notes": "Surfaces as avatar alt text on /news/",
+    "updatedAt": 1797076546441
   },
   {
     "id": "bavs-4",
