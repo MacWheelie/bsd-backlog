@@ -153,9 +153,10 @@
     "title": "BVAC — Club Registration plugin / Club Portal",
     "client": "BVAC",
     "priority": "medium",
-    "status": "todo",
+    "status": "done",
     "due": "",
-    "notes": "Out-of-scope extra; club organisers manage their own vehicles; Kenny approves; payment for club stand cars built in"
+    "notes": "Out-of-scope extra; club organisers manage their own vehicles; Kenny approves; payment for club stand cars built in",
+    "updatedAt": 1797076543431
   },
   {
     "id": "bvac-18",
