@@ -448,9 +448,10 @@
     "title": "BSD — December client newsletter (VAT announcement etc)",
     "client": "BSD",
     "priority": "medium",
-    "status": "todo",
+    "status": "done",
     "due": "Dec 2nd week",
-    "notes": ""
+    "notes": "",
+    "updatedAt": 1797075958403
   },
   {
     "id": "dv-1",
