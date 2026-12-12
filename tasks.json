@@ -98,9 +98,10 @@
     "title": "BVAC — FluentCRM automations (membership, tickets, club stands)",
     "client": "BVAC",
     "priority": "high",
-    "status": "todo",
+    "status": "done",
     "due": "",
-    "notes": "All automations to be built in"
+    "notes": "All automations to be built in",
+    "updatedAt": 1797076537410
   },
   {
     "id": "bvac-12",
