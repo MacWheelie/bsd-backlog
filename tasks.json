@@ -180,9 +180,10 @@
     "title": "Prismatix — Meeting with Denise 3 Dec 10am: final review & go-live",
     "client": "Prismatix",
     "priority": "high",
-    "status": "todo",
+    "status": "done",
     "due": "Dec 3rd",
-    "notes": "Goal: get site live shortly after. Fix 500 error (Elementor Events API / PHP 8.4 TypeError) first"
+    "notes": "Goal: get site live shortly after. Fix 500 error (Elementor Events API / PHP 8.4 TypeError) first",
+    "updatedAt": 1797076538917
   },
   {
     "id": "pris-2",
