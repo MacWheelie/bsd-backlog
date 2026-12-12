@@ -380,9 +380,10 @@
     "title": "Fish & Chip Group — Go live at fishandchipgroup.scot",
     "client": "BSD122",
     "priority": "high",
-    "status": "todo",
+    "status": "done",
     "due": "Nov 2026",
-    "notes": "Dev at dev.fishandchipgroup.scot; invoice outstanding: Siaway shares + rebrand + £215/yr + Google Reviews QR"
+    "notes": "Dev at dev.fishandchipgroup.scot; invoice outstanding: Siaway shares + rebrand + £215/yr + Google Reviews QR",
+    "updatedAt": 1797076541928
   },
   {
     "id": "dfb-2",
