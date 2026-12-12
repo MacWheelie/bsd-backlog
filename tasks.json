@@ -394,9 +394,12 @@
     "title": "Hyndsight/Broadley — Build both sites on dev subdomains",
     "client": "BSD122",
     "priority": "high",
-    "status": "todo",
-    "due": "",
-    "notes": "dev.broadley-opticians.co.uk + dev.hyndsightopticians.co.uk; starting with Broadley; deposit invoice 2655 issued"
+    "status": "in-progress",
+    "due": "w/c 14 Dec – show Clare & Debbie",
+    "notes": "dev.broadley-opticians.co.uk + dev.hyndsightopticians.co.uk; starting with Broadley; deposit invoice 2655 issued",
+    "timeEst": "",
+    "invoice": false,
+    "updatedAt": 1797076469662
   },
   {
     "id": "hyn-2",
