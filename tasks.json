@@ -4,9 +4,10 @@
     "title": "BVAC — Classic hero text treatment (IM Fell English italic)",
     "client": "BVAC",
     "priority": "high",
-    "status": "todo",
+    "status": "done",
     "due": "",
-    "notes": "Try text-based \"BVAC CLASSIC · AT THIRLESTANE\" replacing logo; send updated link to working group"
+    "notes": "Try text-based \"BVAC CLASSIC · AT THIRLESTANE\" replacing logo; send updated link to working group",
+    "updatedAt": 1797076535905
   },
   {
     "id": "bvac-2",
