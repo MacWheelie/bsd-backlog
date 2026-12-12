@@ -200,9 +200,10 @@
     "title": "Prismatix — Add EMCC logo to footer",
     "client": "Prismatix",
     "priority": "medium",
-    "status": "todo",
+    "status": "done",
     "due": "",
-    "notes": "Denise's Nov feedback"
+    "notes": "Denise's Nov feedback",
+    "updatedAt": 1797076544936
   },
   {
     "id": "pris-4",
