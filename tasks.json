@@ -126,9 +126,10 @@
     "title": "BVAC — Set up Samsung tablet for membership desk",
     "client": "BVAC",
     "priority": "high",
-    "status": "todo",
+    "status": "done",
     "due": "",
-    "notes": "Galaxy Tab A11+ 5G + WisePad 3; WooCommerce app for Tap to Pay; tablet sign-up page to build (free, goodwill)"
+    "notes": "Galaxy Tab A11+ 5G + WisePad 3; WooCommerce app for Tap to Pay; tablet sign-up page to build (free, goodwill)",
+    "updatedAt": 1797246095203
   },
   {
     "id": "bvac-15",
